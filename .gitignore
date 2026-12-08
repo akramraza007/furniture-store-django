@@ -1,0 +1,8 @@
+Furniture/
+├── .gitignore
+├── README.md
+└── server/
+    ├── manage.py
+    ├── db.sqlite3
+    ├── products/
+    └── server/

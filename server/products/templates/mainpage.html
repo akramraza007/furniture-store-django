@@ -1,0 +1,72 @@
+{% load static %}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Shop | Premium Furniture</title><style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--ink:#25251f;--muted:#77766e;--paper:#f7f5ef;--card:#fffefa;--olive:#59634a;--olive-dark:#394332;--line:#e7e3d9;--clay:#bd8064;--shadow:0 18px 50px rgba(48,43,32,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.serif,h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;line-height:1.12} .eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--olive);font-weight:700}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;background:var(--olive);color:white;border:1px solid var(--olive);border-radius:2px;cursor:pointer;transition:background .25s,transform .25s}.btn:hover{background:var(--olive-dark);transform:translateY(-2px)}.btn-light{background:transparent;color:var(--ink);border-color:#bdb9ad}.btn-light:hover{background:var(--ink);color:white}.site-header{display:flex;align-items:center;justify-content:space-between;padding:20px 6%;background:rgba(247,245,239,.94);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}.brand{font-family:'Playfair Display',serif;font-size:1.45rem;letter-spacing:-.04em}.brand span{color:var(--olive)}.nav{display:flex;gap:28px;align-items:center;font-size:.88rem}.nav a{color:#55564e;transition:color .2s}.nav a:hover{color:var(--clay)}.nav form{display:inline}.nav button{background:none;border:0;cursor:pointer;color:inherit}.wrap{width:min(1120px,88%);margin:0 auto}.page-head{padding:68px 0 34px}.page-head h1{font-size:clamp(2.4rem,5vw,4.4rem);margin:12px 0}.muted{color:var(--muted)}.panel{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);padding:clamp(24px,4vw,42px)}.field{margin:17px 0}.field label{display:block;font-size:.83rem;font-weight:600;margin-bottom:7px}.field input,.field select,.field textarea,input[type=text],input[type=email],input[type=password],select,textarea{width:100%;padding:13px 14px;border:1px solid #dcd8ce;background:#fffefa;border-radius:2px;outline:none;transition:border .2s,box-shadow .2s}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--olive);box-shadow:0 0 0 3px rgba(89,99,74,.1)}textarea{min-height:130px;resize:vertical}.errors{background:#fff0ed;color:#963c2b;padding:10px 12px;margin:9px 0;font-size:.88rem}.notice{background:#edf1e8;color:#40513a;padding:11px 14px;margin:10px 0}.form-help{font-size:.78rem;color:var(--muted);margin-top:5px}.form-footer{text-align:center;margin-top:22px;color:var(--muted);font-size:.9rem}.form-footer a,.text-link{color:var(--olive);text-decoration:underline;text-underline-offset:3px}.site-footer{background:#292c25;color:#eeece4;padding:44px 6% 24px;margin-top:80px}.footer-row{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}.site-footer p{color:#c1c0b7;font-size:.9rem}.footer-bottom{border-top:1px solid #4b4d45;margin-top:28px;padding-top:18px;color:#b8b7ae;font-size:.8rem}.table-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line)}table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;padding:15px 16px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--olive);background:#f0eee6}td{font-size:.9rem}.action{display:inline-block;padding:7px 11px;margin:2px;font-size:.8rem;background:#e8ecdf;color:#3e4c34}.action-danger{background:#f6e8e4;color:#8a3c2b}tr:hover td{background:#faf9f4}.admin-actions form{display:inline}.admin-actions button{border:0;cursor:pointer}
+@media(max-width:760px){.site-header{align-items:flex-start;gap:16px;flex-direction:column}.nav{gap:16px;flex-wrap:wrap}.wrap{width:90%}.page-head{padding-top:45px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+img { display:block; }
+.category-card img, .product-photo img, .hero-photo img, .welcome-image img {
+  display:block; width:100%; height:100%; object-fit:cover;
+}
+</style></head><body>{% load static %}
+<header class="site-header"><a class="brand" href="{% url 'welcome' %}">atelier <span>living.</span></a><nav class="nav"><a href="{% url 'welcome' %}">Home</a><a href="#categories">Collections</a><a href="#bestsellers">Bestsellers</a><a href="{% url 'contact' %}">Contact</a>{% if user.is_staff %}<a href="{% url 'show' %}">Customers</a><a href="{% url 'showcont' %}">Messages</a>{% endif %}</nav><div class="nav"><span>{% if user.is_authenticated %}Hello, {{ user.first_name|default:user.username }}{% endif %}</span>{% if user.is_authenticated %}<form action="{% url 'logout' %}" method="post">{% csrf_token %}<button type="submit">Logout</button></form>{% else %}<a href="{% url 'loged' %}">Sign in</a>{% endif %}</div></header>
+<section class="shop-hero"><div class="hero-copy"><p class="eyebrow">A slower way to furnish</p><h1>Spaces that<br><i>feel like home.</i></h1><p>Furniture with a point of view. Natural textures, enduring forms and comfort you’ll come back to.</p><a class="btn" href="#bestsellers">Discover the collection <span>↘</span></a></div><div class="hero-photo"><img src="{% static 'fur6.jpg' %}" alt="Warm modern furniture interior"><span>01 / THE LIVING EDIT</span></div></section>
+<section class="intro-strip" data-reveal><span>GOOD DESIGN, EVERY DAY</span><p>Pieces to live with, not just look at.</p><span>THOUGHTFULLY CHOSEN · MADE TO LAST</span></section>
+<section class="collection wrap" id="categories"><div class="section-heading"><div><p class="eyebrow">Find your corner</p><h2>Shop by room</h2></div><p class="muted">A considered collection for every part of your home.</p></div><div class="category-grid"><article class="category-card" data-reveal><img src="{% static 'fur9.jpg' %}" alt="Living room furniture"><div><span>01</span><h3>Living room</h3><p>Settle into something good</p></div></article><article class="category-card" data-reveal><img src="{% static 'fur5.jpg' %}" alt="Bedroom furniture"><div><span>02</span><h3>Bedroom</h3><p>Your own quiet retreat</p></div></article><article class="category-card" data-reveal><img src="{% static 'fur18.jpg' %}" alt="Dining room furniture"><div><span>03</span><h3>Dining</h3><p>Gather around the table</p></div></article><article class="category-card" data-reveal><img src="{% static 'fur26.jpg' %}" alt="Office furniture"><div><span>04</span><h3>Workspace</h3><p>Room to think clearly</p></div></article></div></section>
+<section class="bestsellers" id="bestsellers"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">The pieces people love</p><h2>Our bestsellers</h2></div><p class="muted">Everyday essentials, with a little more thought.</p></div><div class="product-grid"><article class="product-card" data-reveal><div class="product-photo"><img src="{% static 'fur24.jpg' %}" alt="Modern leather sofa"><span>BEST LOVED</span></div><div class="product-meta"><h3>Modern Leather Sofa</h3><p>$1,299</p></div></article><article class="product-card" data-reveal><div class="product-photo"><img src="{% static 'fur25.jpg' %}" alt="Wooden dining table"></div><div class="product-meta"><h3>Wooden Dining Table</h3><p>$899</p></div></article><article class="product-card" data-reveal><div class="product-photo"><img src="{% static 'fur17.jpg' %}" alt="Accent chair"></div><div class="product-meta"><h3>Accent Chair</h3><p>$499</p></div></article><article class="product-card" data-reveal><div class="product-photo"><img src="{% static 'fur22.jpg' %}" alt="King size bed"></div><div class="product-meta"><h3>King Size Bed</h3><p>$1,499</p></div></article></div></div></section>
+<section class="closing wrap" data-reveal><p class="eyebrow">A home, more you</p><h2>Good spaces grow<br>around good pieces.</h2><a class="btn btn-light" href="{% url 'contact' %}">Talk to our team ↗</a></section>
+<footer class="site-footer"><div class="footer-row"><div><a class="brand" href="{% url 'welcome' %}">atelier <span>living.</span></a><p>Furniture for considered living.<br>Thoughtful design, everyday comfort.</p></div><div><p class="eyebrow">Explore</p><p><a href="{% url 'mainpage' %}">Shop</a><br><a href="{% url 'contact' %}">Contact</a><br><a href="{% url 'welcome' %}">Home</a></p></div><div><p class="eyebrow">Get in touch</p><p>123 Furniture Street<br>Kolkata<br>info@premiumfurniture.com</p></div></div><div class="footer-bottom">© 2026 Atelier Living. All rights reserved.</div></footer>
+<style>
+.shop-hero{display:grid;grid-template-columns:47% 53%;min-height:620px;padding:42px 6% 60px;gap:4%;align-items:center}.hero-copy{padding:30px 0}.hero-copy h1{font-size:clamp(3.5rem,6.7vw,6.8rem);letter-spacing:-.06em;margin:20px 0}.hero-copy h1 i{color:var(--olive);font-weight:500}.hero-copy>p:not(.eyebrow){max-width:430px;color:var(--muted);font-size:1.05rem;margin:0 0 28px}.hero-photo{height:530px;position:relative;overflow:hidden;background:#e5e0d4}.hero-photo img{width:100%;height:100%;object-fit:cover}.hero-photo span{position:absolute;bottom:20px;left:20px;background:var(--paper);padding:10px 13px;font-size:.68rem;letter-spacing:.14em}.intro-strip{display:flex;justify-content:space-between;align-items:center;padding:24px 6%;background:#e9e7dd;color:var(--olive-dark);font-size:.68rem;letter-spacing:.14em}.intro-strip p{font-family:'Playfair Display',serif;font-size:1.3rem;letter-spacing:0;margin:0;color:var(--ink)}.collection{padding:100px 0}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:35px}.section-heading h2{font-size:clamp(2.5rem,4vw,4rem);margin:10px 0 0}.section-heading>p{max-width:300px}.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.category-card{position:relative;min-height:370px;overflow:hidden;background:#ddd}.category-card img{width:100%;height:370px;object-fit:cover;transition:transform .7s}.category-card:hover img,.product-card:hover img{transform:scale(1.05)}.category-card:after{content:'';position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.68))}.category-card div{position:absolute;z-index:1;bottom:22px;left:22px;color:white}.category-card span{font-size:.7rem;letter-spacing:.12em}.category-card h3{font-size:1.7rem;margin:6px 0}.category-card p{font-size:.8rem;margin:0;color:#e5e2dc}.bestsellers{background:#eeece4;padding:90px 0}.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.product-photo{height:320px;position:relative;overflow:hidden;background:#ddd}.product-photo img{width:100%;height:100%;object-fit:cover;transition:transform .7s}.product-photo span{position:absolute;top:14px;left:14px;background:var(--paper);font-size:.62rem;letter-spacing:.1em;padding:8px 10px}.product-meta{display:flex;justify-content:space-between;gap:12px;padding:14px 0}.product-meta h3{font-size:1.15rem;margin:0}.product-meta p{color:var(--olive);font-weight:700;margin:0;white-space:nowrap}.closing{text-align:center;padding:100px 0}.closing h2{font-size:clamp(2.8rem,5vw,5rem);margin:18px 0 28px}.closing .btn{margin:auto}.footer-row .brand{color:#fff}.footer-row .brand span{color:#b9c3a9}
+@media(max-width:900px){.shop-hero{grid-template-columns:1fr;padding-top:30px}.hero-photo{height:430px}.category-grid,.product-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.intro-strip{align-items:flex-start;gap:10px;flex-direction:column}.collection,.bestsellers{padding:65px 0}.section-heading{align-items:flex-start;flex-direction:column}.category-grid,.product-grid{grid-template-columns:1fr 1fr;gap:12px}.category-card,.category-card img{min-height:260px;height:260px}.product-photo{height:230px}.product-meta{flex-direction:column}.hero-photo{height:340px}}
+
+img { display:block; }
+.category-card img, .product-photo img, .hero-photo img, .welcome-image img {
+  display:block; width:100%; height:100%; object-fit:cover;
+}
+</style><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<script>
+window.addEventListener('load', function () {
+  // Keep the page fully visible if GSAP or its optional ScrollTrigger plugin
+  // cannot load (for example, when the CDN is blocked).
+  if (!window.gsap) return;
+
+  if (window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+  }
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // Animate the header and hero only after the page and images have loaded.
+  gsap.fromTo('.site-header',
+    { y: -18, opacity: 0 },
+    { y: 0, opacity: 1, duration: 0.65, ease: 'power2.out', clearProps: 'all' }
+  );
+
+  gsap.fromTo('.hero-copy > *',
+    { y: 24, opacity: 0 },
+    { y: 0, opacity: 1, duration: 0.75, stagger: 0.1, ease: 'power3.out', clearProps: 'all' }
+  );
+
+  // Scroll reveals are used only when ScrollTrigger actually loaded.
+  if (window.ScrollTrigger) {
+    gsap.utils.toArray('.category-card, .product-card, .closing, [data-reveal]').forEach(function (element) {
+      gsap.fromTo(element,
+        { y: 22, opacity: 0 },
+        {
+          y: 0, opacity: 1, duration: 0.7, ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: element, start: 'top 92%', once: true }
+        }
+      );
+    });
+    ScrollTrigger.refresh();
+  }
+});
+</script>
+
+</body></html>

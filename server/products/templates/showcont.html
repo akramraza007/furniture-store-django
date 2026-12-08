@@ -1,0 +1,56 @@
+{% load static %}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Contact messages | Premium Furniture</title><style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--ink:#25251f;--muted:#77766e;--paper:#f7f5ef;--card:#fffefa;--olive:#59634a;--olive-dark:#394332;--line:#e7e3d9;--clay:#bd8064;--shadow:0 18px 50px rgba(48,43,32,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.serif,h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;line-height:1.12} .eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--olive);font-weight:700}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;background:var(--olive);color:white;border:1px solid var(--olive);border-radius:2px;cursor:pointer;transition:background .25s,transform .25s}.btn:hover{background:var(--olive-dark);transform:translateY(-2px)}.btn-light{background:transparent;color:var(--ink);border-color:#bdb9ad}.btn-light:hover{background:var(--ink);color:white}.site-header{display:flex;align-items:center;justify-content:space-between;padding:20px 6%;background:rgba(247,245,239,.94);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}.brand{font-family:'Playfair Display',serif;font-size:1.45rem;letter-spacing:-.04em}.brand span{color:var(--olive)}.nav{display:flex;gap:28px;align-items:center;font-size:.88rem}.nav a{color:#55564e;transition:color .2s}.nav a:hover{color:var(--clay)}.nav form{display:inline}.nav button{background:none;border:0;cursor:pointer;color:inherit}.wrap{width:min(1120px,88%);margin:0 auto}.page-head{padding:68px 0 34px}.page-head h1{font-size:clamp(2.4rem,5vw,4.4rem);margin:12px 0}.muted{color:var(--muted)}.panel{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);padding:clamp(24px,4vw,42px)}.field{margin:17px 0}.field label{display:block;font-size:.83rem;font-weight:600;margin-bottom:7px}.field input,.field select,.field textarea,input[type=text],input[type=email],input[type=password],select,textarea{width:100%;padding:13px 14px;border:1px solid #dcd8ce;background:#fffefa;border-radius:2px;outline:none;transition:border .2s,box-shadow .2s}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--olive);box-shadow:0 0 0 3px rgba(89,99,74,.1)}textarea{min-height:130px;resize:vertical}.errors{background:#fff0ed;color:#963c2b;padding:10px 12px;margin:9px 0;font-size:.88rem}.notice{background:#edf1e8;color:#40513a;padding:11px 14px;margin:10px 0}.form-help{font-size:.78rem;color:var(--muted);margin-top:5px}.form-footer{text-align:center;margin-top:22px;color:var(--muted);font-size:.9rem}.form-footer a,.text-link{color:var(--olive);text-decoration:underline;text-underline-offset:3px}.site-footer{background:#292c25;color:#eeece4;padding:44px 6% 24px;margin-top:80px}.footer-row{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}.site-footer p{color:#c1c0b7;font-size:.9rem}.footer-bottom{border-top:1px solid #4b4d45;margin-top:28px;padding-top:18px;color:#b8b7ae;font-size:.8rem}.table-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line)}table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;padding:15px 16px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--olive);background:#f0eee6}td{font-size:.9rem}.action{display:inline-block;padding:7px 11px;margin:2px;font-size:.8rem;background:#e8ecdf;color:#3e4c34}.action-danger{background:#f6e8e4;color:#8a3c2b}tr:hover td{background:#faf9f4}.admin-actions form{display:inline}.admin-actions button{border:0;cursor:pointer}
+@media(max-width:760px){.site-header{align-items:flex-start;gap:16px;flex-direction:column}.nav{gap:16px;flex-wrap:wrap}.wrap{width:90%}.page-head{padding-top:45px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+img { display:block; }
+.category-card img, .product-photo img, .hero-photo img, .welcome-image img {
+  display:block; width:100%; height:100%; object-fit:cover;
+}
+</style></head><body><main class="wrap"><div class="page-head"><p class="eyebrow">Staff workspace</p><h1>Customer messages</h1><p class="muted">Enquiries sent through the contact form.</p></div>{% if messages %}{% for message in messages %}<div class="notice">{{ message }}</div>{% endfor %}{% endif %}<div class="table-wrap" data-reveal><table><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Message</th><th>Received</th><th>Actions</th></tr></thead><tbody>{% for j in y %}<tr><td>{{ j.id }}</td><td>{{ j.name }}</td><td>{{ j.email }}</td><td>{{ j.message|linebreaksbr }}</td><td>{{ j.created_at|date:"Y-m-d H:i" }}</td><td class="admin-actions"><a class="action" href="{% url 'editcont' j.id %}">Edit</a><form action="{% url 'delec' j.id %}" method="post" onsubmit="return confirm('Delete this contact message?');">{% csrf_token %}<button class="action action-danger" type="submit">Delete</button></form></td></tr>{% empty %}<tr><td colspan="6">No contact messages found.</td></tr>{% endfor %}</tbody></table></div><p style="margin:25px 0 70px"><a class="text-link" href="{% url 'mainpage' %}">← Back to shop</a></p></main><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<script>
+window.addEventListener('load', function () {
+  // Keep the page fully visible if GSAP or its optional ScrollTrigger plugin
+  // cannot load (for example, when the CDN is blocked).
+  if (!window.gsap) return;
+
+  if (window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+  }
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // Animate the header and hero only after the page and images have loaded.
+  gsap.fromTo('.site-header',
+    { y: -18, opacity: 0 },
+    { y: 0, opacity: 1, duration: 0.65, ease: 'power2.out', clearProps: 'all' }
+  );
+
+  gsap.fromTo('.hero-copy > *',
+    { y: 24, opacity: 0 },
+    { y: 0, opacity: 1, duration: 0.75, stagger: 0.1, ease: 'power3.out', clearProps: 'all' }
+  );
+
+  // Scroll reveals are used only when ScrollTrigger actually loaded.
+  if (window.ScrollTrigger) {
+    gsap.utils.toArray('.category-card, .product-card, .closing, [data-reveal]').forEach(function (element) {
+      gsap.fromTo(element,
+        { y: 22, opacity: 0 },
+        {
+          y: 0, opacity: 1, duration: 0.7, ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: element, start: 'top 92%', once: true }
+        }
+      );
+    });
+    ScrollTrigger.refresh();
+  }
+});
+</script>
+
+</body></html>
